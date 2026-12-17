@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>보안관제事業営業 Dashboard - 2027</title>
+<title>보안관제사업영업 Dashboard - 2027</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif; }
   body { background: #f0f2f5; color: #1a1a2e; }
@@ -93,8 +93,8 @@
 <body>
 
 <div class="header">
-  <h1>🛡️ 보안관제事業 営業 Dashboard</h1>
-  <div class="meta">2027년 기준 | 최종 업데이트: <span id="today"></span> | 엑셀 붙여넣기 数据 기반</div>
+  <h1>🛡️ 보안관제사업 영업 Dashboard</h1>
+  <div class="meta">2027년 기준 | 최종 업데이트: <span id="today"></span> | 엑셀 붙여넣기 데이터 기반</div>
 </div>
 
 <div class="container">
@@ -104,7 +104,7 @@
     <div class="kpi-card target" onclick="openModal('target-customer')">
       <div class="label">🎯 2027년 목표 고객수</div>
       <div class="value">44개</div>
-      <div class="sub">부문별目標 추후 배분 예정</div>
+      <div class="sub">부문별목표 추후 배분 예정</div>
     </div>
     <div class="kpi-card" onclick="openModal('current-customer')">
       <div class="label">📋 현재 고객수 (집계)</div>
@@ -125,13 +125,13 @@
 
   <!-- Stage Pipeline -->
   <div class="section">
-    <h2>📊 営業 단계별 고객 현황 <span class="hint">← 클릭하면 단계별 상세 보기</span></h2>
+    <h2>📊 영업 단계별 고객 현황 <span class="hint">← 클릭하면 단계별 상세 보기</span></h2>
     <div class="stage-grid" id="stageGrid"></div>
   </div>
 
   <!-- Division -->
   <div class="section">
-    <h2>🏢 営業부문별 고객 현황 <span class="hint">← 클릭하면 부문별 상세 보기 (전략보안 / AXI(기업영업) / 디지탈 / CNS)</span></h2>
+    <h2>🏢 영업부문별 고객 현황 <span class="hint">← 클릭하면 부문별 상세 보기 (전략보안 / AXI(기업영업) / 디지탈 / CNS)</span></h2>
     <table class="div-table">
       <thead>
         <tr><th>부문</th><th>고객수</th><th>매출 합계</th><th>운영</th><th>제안</th><th>위험고객</th><th>달성률</th></tr>
@@ -142,7 +142,7 @@
 
   <!-- Etc -->
   <div class="section">
-    <h2>📌 기타 営業 현황</h2>
+    <h2>📌 기타 영업 현황</h2>
     <div class="etc-grid">
       <div class="etc-card" onclick="openModal('risk')">
         <h3>⚠️ 위험 / 종료 고객 (빨간색)</h3>
@@ -185,7 +185,7 @@ const customers = [
   { no:6, grade:'C', name:'LG U+', div:'AXI(기업영업)', svc:'ALL', stage:'운영', start:'2026-04-01', end:'2027-03-31', amount:12000000, manager:'이차장', note:'' },
   { no:7, grade:'C', name:'고객사D', div:'디지탈', svc:'NOC', stage:'운영', start:'2026-02-01', end:'2027-01-31', amount:9000000, manager:'박부장', note:'' },
   { no:20, grade:'D', name:'BKR', div:'CNS', svc:'NOC', stage:'운영', start:'2025-01-01', end:'2027-12-31', amount:27000000, manager:'최팀장', note:'⚠️ 종료 예정 - 계약 해지 협의 중', risk:true },
-  { no:21, grade:'D', name:'고객사E', div:'전략보안', svc:'SOC', stage:'운영', start:'2025-06-01', end:'2026-05-31', amount:6000000, manager:'정대리', note:'⚠️ 재계약協議 중', risk:true },
+  { no:21, grade:'D', name:'고객사E', div:'전략보안', svc:'SOC', stage:'운영', start:'2025-06-01', end:'2026-05-31', amount:6000000, manager:'정대리', note:'⚠️ 재계약협의 중', risk:true },
   { no:22, grade:'D', name:'고객사F', div:'AXI(기업영업)', svc:'ALL', stage:'운영', start:'2025-01-01', end:'2026-12-31', amount:11000000, manager:'이차장', note:'⚠️ 해지 통보', risk:true },
   // (나) 검토 - 1 row
   { no:1, grade:'A', name:'홍길동/흥부자', div:'전략보안', svc:'SOC', stage:'검토', start:'2027-01-01', end:'2027-12-31', amount:12000000, manager:'김성우 팀장', note:'계약금액 12,000,000원 VAT 별도' },
@@ -292,7 +292,7 @@ function openModal(key){
     'current-revenue': ['💰 현재 계약 매출 상세', '고객별 계약금액 합계', customers],
     'risk': ['⚠️ 위험 / 종료 고객', '빨간색 표시 고객 (엑셀 기준)', customers.filter(x=>x.risk)],
     'contract2027': ['📅 2027년 계약 예정', '2027년 계약 시작 또는 종료 고객', customers.filter(x=>x.start.startsWith('2027')||x.end.startsWith('2027'))],
-    'meeting': ['🗓️ 미팅 / 방문 예정', '비고欄의 일정 정보 추출', customers.filter(x=>x.note.includes('미팅')||/\d{1,2}\.\d{1,2}\./.test(x.note))],
+    'meeting': ['🗓️ 미팅 / 방문 예정', '비고란의 일정 정보 추출', customers.filter(x=>x.note.includes('미팅')||/\d{1,2}\.\d{1,2}\./.test(x.note))],
   };
   if(key.startsWith('stage-')){
     const st = key.replace('stage-','');
