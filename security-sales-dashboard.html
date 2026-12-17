@@ -134,7 +134,7 @@
     <h2>🏢 영업부문별 고객 현황 <span class="hint">← 클릭하면 부문별 상세 보기 (전략보안 / AXI(기업영업) / 디지탈 / CNS)</span></h2>
     <table class="div-table">
       <thead>
-        <tr><th>부문</th><th>고객수</th><th>매출 합계</th><th>운영</th><th>제안</th><th>위험고객</th><th>달성률</th></tr>
+        <tr><th>부문</th><th>고객수</th><th>운영</th><th>제안</th><th>위험고객</th><th>달성률</th></tr>
       </thead>
       <tbody id="divTableBody"></tbody>
     </table>
@@ -176,27 +176,41 @@
 // stages: 운영(가), 검토(나), 제안(다), 계약, 구축(라)
 // divisions: 전략보안, AXI(기업영업), 디지탈, CNS
 const customers = [
-  // (가) 운영 - 22 rows sample
-  { no:1, grade:'A', name:'산 characteristic', div:'전략보안', svc:'SOC', stage:'운영', start:'2026-01-01', end:'2027-12-31', amount:13000000, manager:'김성우 팀장', note:'38개월 계약, VAT 별도' },
-  { no:2, grade:'A', name:'고객사A', div:'AXI(기업영업)', svc:'ALL', stage:'운영', start:'2026-01-01', end:'2027-12-31', amount:15000000, manager:'이차장', note:'' },
-  { no:3, grade:'B', name:'고객사B', div:'디지탈', svc:'NOC', stage:'운영', start:'2026-03-01', end:'2027-02-28', amount:10000000, manager:'박부장', note:'' },
-  { no:4, grade:'B', name:'고객사C', div:'CNS', svc:'SOC', stage:'운영', start:'2026-01-15', end:'2028-01-14', amount:24000000, manager:'김성우 팀장', note:'' },
-  { no:5, grade:'C', name:'KC유니', div:'전략보안', svc:'SOC', stage:'운영', start:'2026-06-01', end:'2027-05-31', amount:8000000, manager:'정대리', note:'NOC 단가 협의 중' },
-  { no:6, grade:'C', name:'LG U+', div:'AXI(기업영업)', svc:'ALL', stage:'운영', start:'2026-04-01', end:'2027-03-31', amount:12000000, manager:'이차장', note:'' },
-  { no:7, grade:'C', name:'고객사D', div:'디지탈', svc:'NOC', stage:'운영', start:'2026-02-01', end:'2027-01-31', amount:9000000, manager:'박부장', note:'' },
-  { no:20, grade:'D', name:'BKR', div:'CNS', svc:'NOC', stage:'운영', start:'2025-01-01', end:'2027-12-31', amount:27000000, manager:'최팀장', note:'⚠️ 종료 예정 - 계약 해지 협의 중', risk:true },
-  { no:21, grade:'D', name:'고객사E', div:'전략보안', svc:'SOC', stage:'운영', start:'2025-06-01', end:'2026-05-31', amount:6000000, manager:'정대리', note:'⚠️ 재계약협의 중', risk:true },
-  { no:22, grade:'D', name:'고객사F', div:'AXI(기업영업)', svc:'ALL', stage:'운영', start:'2025-01-01', end:'2026-12-31', amount:11000000, manager:'이차장', note:'⚠️ 해지 통보', risk:true },
-  // (나) 검토 - 1 row
-  { no:1, grade:'A', name:'홍길동/흥부자', div:'전략보안', svc:'SOC', stage:'검토', start:'2027-01-01', end:'2027-12-31', amount:12000000, manager:'김성우 팀장', note:'계약금액 12,000,000원 VAT 별도' },
-  // (다) 제안 - 8 rows sample
-  { no:2, grade:'-', name:'(주)산 OO', div:'디지탈', svc:'SOC', stage:'제안', start:'2026-01-01', end:'2026-12-31', amount:23960000, manager:'박부장', note:'10% 할인, 27년 상반기 Fortinet PA 교체 - 12.1. 14:00' },
-  { no:3, grade:'-', name:'현대 OO', div:'AXI(기업영업)', svc:'SOC', stage:'제안', start:'2026-01-01', end:'2026-12-31', amount:17160000, manager:'이차장', note:'미팅 12.9. 15:00' },
-  { no:4, grade:'-', name:'HD현대 OO', div:'CNS', svc:'SOC', stage:'제안', start:'2026-01-01', end:'2026-12-31', amount:15000000, manager:'최팀장', note:'미팅 12.18. 14:00' },
-  { no:5, grade:'-', name:'Siemens', div:'전략보안', svc:'SOC', stage:'제안', start:'2026-01-01', end:'2026-12-31', amount:18000000, manager:'김성우 팀장', note:'' },
-  { no:8, grade:'-', name:'전력공사', div:'디지탈', svc:'SOC', stage:'제안', start:'2026-01-01', end:'2026-12-31', amount:27000000, manager:'박부장', note:'⚠️ concurr 이슈 - 11.23. 14:00', risk:true },
-  // (라) 구축 - 1 row
-  { no:1, grade:'A', name:'아모레퍼시픽', div:'AXI(기업영업)', svc:'ALL', stage:'구축', start:'2026-12-01', end:'2029-12-31', amount:36000000, manager:'이차장', note:'2025-12-01~2026-12-31 선 착수', risk:true },
+  // 기준) 목록 - 운영 22개
+  { no:1, grade:'A', name:'진해리', div:'전략보안', svc:'SOC', stage:'운영', meeting:'-', team:'전략보안영업1팀', manager:'이정태 주임', note:'27년 계약 동일 요청 - 26년 금액과 동일 견적 발송' },
+  { no:2, grade:'B', name:'에이스엔지니어링', div:'AXI(기업영업)', svc:'SOC', stage:'운영', meeting:'11.30. 16:00', team:'기업영업2팀', manager:'서상균 과장', note:'27년 계약 관련 보안관제 현황 및 고도화 방안 제출 예정' },
+  { no:3, grade:'A', name:'미래와도전', div:'AXI(기업영업)', svc:'NOC', stage:'운영', meeting:'-', team:'기업영업2팀', manager:'황지혁 주임', note:'계약 연장 의사 있음, 단가 할인 요청 - 예산 확정 후 미팅 예정' },
+  { no:4, grade:'B', name:'자이언트스텝', div:'전략보안', svc:'ALL', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'신도영 대리', note:'조직개편으로 담당자 감소 - 연내 진행 어려움' },
+  { no:5, grade:'B', name:'대한안전교육협회', div:'전략보안', svc:'ALL', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'김윤환 과장', note:'미팅 일정 12.8까지 답변 대기' },
+  { no:6, grade:'C', name:'카페노이드', div:'전략보안', svc:'SOC', stage:'운영', meeting:'12.17. 18:00', team:'전략보안영업2팀', manager:'김윤환 과장', note:'안랩 견적 비교 - 작년 대비 단가 20,000원 상향 계약 예정' },
+  { no:7, grade:'D', name:'SK', div:'전략보안', svc:'SOC', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'이동연 대리', note:'12월 31일 계약 완료 - 미팅 일정 필요 (12.8까지 답변)' },
+  { no:8, grade:'C', name:'엠파닉스', div:'AXI(기업영업)', svc:'ALL', stage:'운영', meeting:'-', team:'기업영업2팀', manager:'서상균 과장', note:'담당자 변경 (황지혁 주임 → 서상균 과장) - 파트너 경유 계약' },
+  { no:9, grade:'C', name:'누리팜', div:'CNS', svc:'ALL', stage:'운영', meeting:'11.25. 10:30', team:'CNS영업1팀', manager:'이승훈 부장', note:'26년 계약 완료 - 27년 계약 후 공유 예정' },
+  { no:10, grade:'C', name:'에스24', div:'디지탈', svc:'SOC', stage:'운영', meeting:'-', team:'디지털영업2팀', manager:'이종연', note:'AWS 빌딩 일일보고서 자동 일원 업무만 수행 - 1년 연장' },
+  { no:11, grade:'C', name:'LGU+', div:'디지탈', svc:'NOC', stage:'운영', meeting:'-', team:'디지털영업2팀', manager:'이종연', note:'미팅 불필요 - 1년 연장' },
+  { no:12, grade:'C', name:'경신홀딩스', div:'전략보안', svc:'ALL', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'김호영 과장', note:'미래전 센터장 방문으로 미팅 불필요 - 계약금액 확인 요청' },
+  { no:13, grade:'C', name:'KM', div:'AXI(기업영업)', svc:'ALL', stage:'운영', meeting:'12.7. 14:00', team:'기업영업2팀', manager:'서상균 과장', note:'12월 31일 계약 완료 - 미팅 후 합의 예정' },
+  { no:14, grade:'C', name:'포항공대', div:'전략보안', svc:'SOC', stage:'운영', meeting:'-', team:'전략보안영업1팀', manager:'김윤환 부장', note:'미팅 일정 추후 합의 - 계약금액 확인 요청' },
+  { no:15, grade:'C', name:'아주시스템', div:'전략보안', svc:'SOC', stage:'운영', meeting:'-', team:'전략보안영업1팀', manager:'김윤환 부장', note:'미팅 일정 요청 - 회신 대기, 계약금액 확인 요청' },
+  { no:16, grade:'C', name:'더케이에디랩', div:'CNS', svc:'SOC', stage:'운영', meeting:'12.17. 15:00', team:'CNS영업2본부', manager:'성정식 부장', note:'내부 감사로 27년 1월 신년 인사 미팅 예정 - 계약금액 확인 요청' },
+  { no:17, grade:'C', name:'유니시티코리아', div:'전략보안', svc:'SOC', stage:'운영', meeting:'-', team:'전략보안영업1팀', manager:'염덕준 차장', note:'미팅 일정 12.8까지 답변 대기 - 계약금액 확인 요청' },
+  { no:18, grade:'C', name:'한양닷컴', div:'전략보안', svc:'NOC', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'김윤환 과장', note:'계약서/계약금액 확인 및 미팅 일정 필요' },
+  { no:19, grade:'C', name:'BKR', div:'디지탈', svc:'NOC', stage:'운영', meeting:'-', team:'디지털영업2팀', manager:'최기석 대리', note:'NMS 월간보고서 제출 및 미팅 대기 중 (알라테크 경유)' },
+  { no:20, grade:'D', name:'하하하', div:'AXI(기업영업)', svc:'NOC', stage:'운영', meeting:'-', team:'기업영업2팀', manager:'황지혁 주임', note:'⚠️ 계약 연장 종료 요청', risk:true },
+  { no:21, grade:'D', name:'서진그룹', div:'전략보안', svc:'NOC', stage:'운영', meeting:'-', team:'전략보안영업2팀', manager:'김윤환 과장', note:'⚠️ 예산 유동으로 계약 연장 종료 요청', risk:true },
+  { no:22, grade:'D', name:'유니케이', div:'AXI(기업영업)', svc:'NOC', stage:'운영', meeting:'-', team:'기업영업2팀', manager:'황지혁 주임', note:'⚠️ 계약 종료', risk:true },
+  // 신규) 목록 - 제안
+  { no:1, grade:'A', name:'홈플러스', div:'CNS', svc:'SOC', stage:'제안', meeting:'-', team:'CNS영업1본부', manager:'전호진 상무', note:'계약금액 500~600만원 미확정 - 체크리스트 기반 WBS 제출 예정' },
+  // 예정) 신규 진행 - 제안
+  { no:2, grade:'-', name:'체테마', div:'AXI(기업영업)', svc:'SOC', stage:'제안', meeting:'-', team:'기업영업1팀', manager:'김도영 주임', note:'27년 상반기 Fortinet FW 4차 구매 후 SOC 미팅 예정' },
+  { no:3, grade:'-', name:'사라리', div:'전략보안', svc:'부가서비스', stage:'제안', meeting:'12.1. 14:00', team:'전략보안영업1팀', manager:'김승훈 부장', note:'미팅완료' },
+  { no:4, grade:'-', name:'화해글로벌', div:'전략보안', svc:'SOC', stage:'제안', meeting:'-', team:'전략보안영업1팀', manager:'백인혁 주임', note:'보안관제 계약 문의 미팅 예정', status:'미팅예정' },
+  { no:5, grade:'-', name:'서린바이오사이언스', div:'전략보안', svc:'SOC', stage:'제안', meeting:'12.9. 15:00', team:'전략보안영업2팀', manager:'신도영 대리', note:'FortiGate 방화벽 구축 후 보안관제 검토 예정 - 미팅완료' },
+  { no:6, grade:'-', name:'HD한국조선해양', div:'전략보안', svc:'SOC', stage:'제안', meeting:'-', team:'전략보안영업2팀', manager:'김호영 과장', note:'Cloudflare WAF POC 제안 예정 - 관제/운영 함께 제안' },
+  { no:7, grade:'-', name:'Siemens', div:'전략보안', svc:'SOC', stage:'제안', meeting:'12.18. 14:00', team:'전략보안영업2팀', manager:'', note:'' },
+  { no:8, grade:'-', name:'진진로라', div:'AXI(기업영업)', svc:'SOC', stage:'제안', meeting:'12.23. 14:00', team:'기업영업2팀', manager:'서상균 과장', note:'SDS 요청 내역 관제 수행 - 미팅완료' },
+  // 계약 종료 고객
+  { no:9, grade:'-', name:'네이즈엠', div:'AXI(기업영업)', svc:'ALL', stage:'운영', meeting:'-', team:'기업영업2팀', manager:'황지혁 주임', note:'⚠️ 계약 종료', risk:true },
 ];
 
 const TARGET_CUSTOMER = 44;
@@ -211,23 +225,20 @@ function render(){
 
   // KPI
   const totalCust = customers.length;
-  const totalRev = customers.reduce((s,c)=>s+c.amount,0);
   document.getElementById('kpi-customer').textContent = totalCust + '개';
-  document.getElementById('kpi-revenue').textContent = fmtMoney(totalRev);
+  document.getElementById('kpi-revenue').textContent = '집계중';
   document.getElementById('kpi-customer-rate').textContent = (totalCust/TARGET_CUSTOMER*100).toFixed(1)+'%';
-  document.getElementById('kpi-revenue-rate').textContent = (totalRev/TARGET_REVENUE*100).toFixed(1)+'%';
+  document.getElementById('kpi-revenue-rate').textContent = '-';
 
   // Stages
-  const stages = ['운영','검토','제안','계약','구축'];
-  const excelMap = { '운영':'(가) 가동/기영업', '검토':'(나) 중기', '제안':'(다) 신규/제안', '계약':'2027년 계약', '구축':'(라) 구축' };
+  const stages = ['운영','제안'];
+  const excelMap = { '운영':'기준) 목록', '제안':'신규+예정) 목록' };
   const grid = document.getElementById('stageGrid');
   grid.innerHTML = stages.map(st => {
     const list = customers.filter(c=>c.stage===st);
-    const rev = list.reduce((s,c)=>s+c.amount,0);
     return `<div class="stage-card stage-${st}" onclick="openModal('stage-${st}')">
       <div class="stage-name">${st}</div>
       <div class="stage-count">${list.length}개</div>
-      <div class="stage-rev">${fmtMoney(rev)}</div>
       <div class="stage-excel">엑셀: ${excelMap[st]}</div>
     </div>`;
   }).join('');
@@ -237,14 +248,12 @@ function render(){
   const body = document.getElementById('divTableBody');
   body.innerHTML = divs.map(d => {
     const list = customers.filter(c=>c.div===d);
-    const rev = list.reduce((s,c)=>s+c.amount,0);
     const op = list.filter(c=>c.stage==='운영').length;
     const pr = list.filter(c=>c.stage==='제안').length;
     const risk = list.filter(c=>c.risk).length;
     return `<tr onclick="openModal('div-${d}')">
       <td><strong>${d}</strong></td>
       <td>${list.length}개</td>
-      <td>${fmtMoney(rev)}</td>
       <td>${op}개</td>
       <td>${pr}개</td>
       <td>${risk>0 ? '<span class="badge badge-red">'+risk+'건</span>' : '<span class="badge badge-gray">0</span>'}</td>
@@ -258,14 +267,14 @@ function render(){
     `<li>🔴 <strong>${c.name}</strong> (${c.div}) - ${c.note.slice(0,40)}</li>`).join('') || '<li>없음</li>';
 
   // 2027 contracts
-  const c27 = customers.filter(c=>c.start.startsWith('2027') || c.end.startsWith('2027'));
+  const c27 = customers.filter(c=>c.note.includes('27년') || c.note.includes('2027'));
   document.getElementById('contract2027List').innerHTML = c27.slice(0,5).map(c=>
-    `<li>📅 <strong>${c.name}</strong> - ${c.start} ~ ${c.end} (${fmtMoney(c.amount)})</li>`).join('') || '<li>없음</li>';
+    `<li>📅 <strong>${c.name}</strong> - ${c.note.slice(0,50)}</li>`).join('') || '<li>없음</li>';
 
   // Meetings
-  const mt = customers.filter(c=>c.note.includes('미팅') || /\d{1,2}\.\d{1,2}\.\s*\d{1,2}:\d{2}/.test(c.note));
-  document.getElementById('meetingList').innerHTML = mt.slice(0,5).map(c=>
-    `<li>🗓️ <strong>${c.name}</strong> - ${c.note.match(/(\d{1,2}\.\d{1,2}\.\s*\d{1,2}:\d{2}|미팅[^,]*)/)?.[0]||c.note.slice(0,30)}</li>`).join('') || '<li>없음</li>';
+  const mt = customers.filter(c=>c.meeting && c.meeting !== '-');
+  document.getElementById('meetingList').innerHTML = mt.slice(0,8).map(c=>
+    `<li>🗓️ <strong>${c.name}</strong> - ${c.meeting}</li>`).join('') || '<li>없음</li>';
 }
 
 // ===== Modal =====
@@ -273,12 +282,12 @@ function detailTable(list){
   if(!list.length) return '<p style="color:#999;padding:20px">데이터 없음</p>';
   return `<table class="detail-table"><thead><tr>
     <th>순번</th><th>등급</th><th>고객사명</th><th>부문</th><th>서비스</th><th>단계</th>
-    <th>계약시작</th><th>계약종료</th><th>계약금액</th><th>담당자</th><th>비고</th>
+    <th>미팅일자</th><th>영업팀</th><th>영업대표</th><th>진행사항/비고</th>
   </tr></thead><tbody>` + list.map(c=>`<tr>
     <td>${c.no}</td><td>${c.grade}</td>
     <td class="${c.risk?'text-red':''}"><strong>${c.name}</strong></td>
     <td>${c.div}</td><td>${c.svc}</td><td>${c.stage}</td>
-    <td>${c.start}</td><td>${c.end}</td><td>${fmt(c.amount)}원</td>
+    <td>${c.meeting||'-'}</td><td>${c.team||''}</td>
     <td>${c.manager}</td><td class="${c.risk?'text-red':''}">${c.note}</td>
   </tr>`).join('') + '</tbody></table>';
 }
@@ -289,22 +298,22 @@ function openModal(key){
     'target-customer': ['🎯 2027년 목표 고객수: 44개', '부문별 목표 배분 예정 - 현재는 전체 목표 기준', ''],
     'current-customer': ['📋 현재 고객수 상세', '전체 고객 목록 (엑셀 붙여넣기 데이터 기준)', customers],
     'target-revenue': ['🎯 2027년 목표 매출: 7.4억원', 'VAT 별도 기준', ''],
-    'current-revenue': ['💰 현재 계약 매출 상세', '고객별 계약금액 합계', customers],
+    'current-revenue': ['💰 현재 계약 매출 상세', '엑셀에 계약금액 미기재 - 추후 반영 예정', customers],
     'risk': ['⚠️ 위험 / 종료 고객', '빨간색 표시 고객 (엑셀 기준)', customers.filter(x=>x.risk)],
-    'contract2027': ['📅 2027년 계약 예정', '2027년 계약 시작 또는 종료 고객', customers.filter(x=>x.start.startsWith('2027')||x.end.startsWith('2027'))],
-    'meeting': ['🗓️ 미팅 / 방문 예정', '비고란의 일정 정보 추출', customers.filter(x=>x.note.includes('미팅')||/\d{1,2}\.\d{1,2}\./.test(x.note))],
+    'contract2027': ['📅 2027년 계약 관련', '비고에 27년 언급된 고객', customers.filter(x=>x.note.includes('27년')||x.note.includes('2027'))],
+    'meeting': ['🗓️ 미팅 / 방문 예정', '엑셀 미팅일자 기준', customers.filter(x=>x.meeting&&x.meeting!=='-')],
   };
   if(key.startsWith('stage-')){
     const st = key.replace('stage-','');
     const list = customers.filter(c=>c.stage===st);
     t.textContent = `📊 ${st} 단계 고객 현황 (${list.length}개)`;
-    s.textContent = `매출 합계: ${fmtMoney(list.reduce((a,c)=>a+c.amount,0))}`;
+    s.textContent = `위험 ${list.filter(x=>x.risk).length}건 | 미팅예정 ${list.filter(x=>x.meeting&&x.meeting!=='-').length}건`;
     c.innerHTML = detailTable(list);
   } else if(key.startsWith('div-')){
     const d = key.replace('div-','');
     const list = customers.filter(c=>c.div===d);
     t.textContent = `🏢 ${d} 부문 고객 현황 (${list.length}개)`;
-    s.textContent = `매출 합계: ${fmtMoney(list.reduce((a,c)=>a+c.amount,0))} | 운영 ${list.filter(x=>x.stage==='운영').length}개 / 제안 ${list.filter(x=>x.stage==='제안').length}개`;
+    s.textContent = `운영 ${list.filter(x=>x.stage==='운영').length}개 / 제안 ${list.filter(x=>x.stage==='제안').length}개 | 위험 ${list.filter(x=>x.risk).length}건`;
     c.innerHTML = detailTable(list);
   } else {
     const [title, sub, list] = map[key] || ['','',[]];
